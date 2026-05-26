@@ -148,7 +148,8 @@
   .highlight strong { color: var(--orange); }
 
   /* ─── Competitor Table ─── */
-  .comp-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+  .comp-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 20px 0; border-radius: 8px; }
+  .comp-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; }
   .comp-table th {
     text-align: left;
     font-family: 'Syne', sans-serif;
@@ -293,6 +294,24 @@
   .links { margin-top: 16px; font-size: 12px; color: var(--muted); }
   .links a { color: var(--orange); text-decoration: none; margin: 0 8px; }
 
+
+  /* ─── Team ─── */
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .team-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .team-card--full { grid-column: 1 / -1; }
+  .team-role { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .team-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .team-card p { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+  @media (max-width: 600px) {
+    .team-grid { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 600px) {
     .header { flex-direction: column; gap: 16px; }
     .meta { text-align: left; }
@@ -400,7 +419,7 @@
 
     <p>Several tools exist in this space. The most direct competitor is <strong>RealEstateContent.ai</strong> — a text and image content platform built specifically for agents. Others are general-purpose social schedulers applied to real estate.</p>
 
-    <table class="comp-table">
+    <div class="comp-table-wrap"><table class="comp-table">
       <thead>
         <tr>
           <th>Tool</th>
@@ -450,7 +469,7 @@
           <td><span class="badge yes">Yes</span></td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <div class="highlight">
       <strong>Takeaway:</strong> No existing tool combines video creation, teleprompter scripting, AI editing, multi-platform publishing, and lead capture — all tailored specifically for real estate agents. This is the gap.
@@ -591,20 +610,115 @@
     </div>
   </section>
 
-  <!-- Pricing -->
+  <!-- Team -->
   <section>
     <div class="section-label">
       <span class="section-num">07</span>
+      <h2 class="section-title">The Team</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>A lean, senior-weighted team — no juniors learning on your budget. Each role has a defined scope so nothing falls through the cracks.</p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-role">Lead Developer</div>
+        <div class="team-name">Haris Chandio</div>
+        <p>Full-stack AI SaaS architecture, OpenAI integration, system design, and technical decision-making. Owns the codebase quality and delivery.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-role">Frontend Developer</div>
+        <div class="team-name">Dev 2</div>
+        <p>UI/UX implementation, teleprompter studio, recording interface, content calendar, and mobile-first responsive design.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-role">Backend Developer</div>
+        <div class="team-name">Dev 3</div>
+        <p>Video processing pipeline (FFmpeg), social media API integrations, database architecture, and publishing infrastructure.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-role">Project Manager</div>
+        <div class="team-name">PM</div>
+        <p>Sprint planning, milestone tracking, weekly client updates, and requirement management. You stay informed without managing the project.</p>
+      </div>
+      <div class="team-card team-card--full">
+        <div class="team-role">QA Engineer</div>
+        <div class="team-name">QA (Weeks 4–13)</div>
+        <p>Joins from Milestone 4 onward. Covers functional testing, cross-platform publishing validation, mobile responsiveness, and pre-launch regression testing. Nothing ships untested.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">08</span>
+      <h2 class="section-title">The Business Case</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>This is not just a software project. At $99/month with ~2 million real estate agents in the US alone, the revenue math is straightforward.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">15K</div>
+        <div class="label">Users at 1% market capture</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$1.5M</div>
+        <div class="label">Monthly recurring revenue at 1%</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">75K</div>
+        <div class="label">Users at 5% market capture</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$7.4M</div>
+        <div class="label">Monthly recurring revenue at 5%</div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>To break even on this build ($22K), you need 7 paying users for 3 months.</strong> Everything beyond that is margin. RealEstateContent.ai — which does far less — already has thousands of paying agents. The market is proven. The gap is real.
+    </div>
+
+    <p>The product we are building is architected to scale to 100,000 users without a rebuild. Multi-tenant database design, scalable video processing pipelines, and modular backend — so when growth hits, the infrastructure is ready.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">100K</div>
+        <div class="label">Users the architecture is built to handle</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$9.9M</div>
+        <div class="label">MRR at 100K users × $99/month</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$22K</div>
+        <div class="label">Your entry point into this market</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">~450x</div>
+        <div class="label">ROI at 5% market capture (MRR vs build cost)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">09</span>
       <h2 class="section-title">Investment</h2>
       <div class="divider"></div>
     </div>
 
-    <p>MVP scope: AI script engine, teleprompter studio, AI video editing, multi-platform publishing, tracking dashboard. 10–13 week delivery with milestone-based payments.</p>
+    <p>This is a <strong>web application</strong> — fully browser-based, no app store required, accessible on desktop and mobile. Built on a scalable architecture designed to handle 100,000+ users from day one.</p>
+    <p style="color: var(--muted); font-size: 13px;">$22,000 is not the cost of an MVP. It is the cost of a product that is built right — with the architecture, QA, and team structure to scale into a multi-million dollar business without a full rebuild.</p>
 
     <div class="pricing-card">
       <div class="price-block">
-        <div class="amount"><span class="currency">$</span>16,000</div>
-        <div class="note">Fixed price · USD · Milestone-based</div>
+        <div class="amount"><span class="currency">$</span>22,000</div>
+        <div class="note">Fixed price · USD · All-inclusive · Milestone-based</div>
       </div>
       <ul>
         <li>Full MVP as scoped above</li>
@@ -618,31 +732,52 @@
     <h3 style="font-family: 'Syne', sans-serif; font-size: 15px; color: var(--white); margin: 28px 0 16px; font-weight: 700;">Payment Milestones</h3>
     <ul class="milestone-list">
       <li>
-        <span class="ms-week">$4,000</span>
+        <span class="ms-week">$3,500</span>
         <div class="ms-body">
-          <h4>Milestone 1 — Kickoff (25%)</h4>
-          <p>Paid upfront. Covers discovery sprint, architecture, DB schema, social API applications submitted.</p>
-        </div>
-      </li>
-      <li>
-        <span class="ms-week">$5,000</span>
-        <div class="ms-body">
-          <h4>Milestone 2 — Core Features Live (31%)</h4>
-          <p>AI script engine, teleprompter studio, and recording UI deployed to staging. Demo-ready.</p>
-        </div>
-      </li>
-      <li>
-        <span class="ms-week">$4,500</span>
-        <div class="ms-body">
-          <h4>Milestone 3 — Video + Publishing (28%)</h4>
-          <p>AI video editing, captions, branding presets, and multi-platform publishing live.</p>
+          <h4>Milestone 1 — Discovery & Architecture (Week 1–2)</h4>
+          <p>Technical spec signed off, user flows mapped, DB schema designed, infrastructure set up, social API applications submitted to TikTok and Meta.</p>
         </div>
       </li>
       <li>
         <span class="ms-week">$2,500</span>
         <div class="ms-body">
-          <h4>Milestone 4 — Launch (16%)</h4>
-          <p>Tracking dashboard, QA complete, production deployment, 30-day support begins.</p>
+          <h4>Milestone 2 — Auth & Onboarding (Week 2–3)</h4>
+          <p>User authentication, agent profile setup (niche, city, brand), subscription billing, and basic dashboard shell live on staging.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$3,000</span>
+        <div class="ms-body">
+          <h4>Milestone 3 — AI Script & Content Engine (Week 3–4)</h4>
+          <p>AI-generated content ideas, hooks, and teleprompter scripts. Personalized to agent niche and local market. Content calendar UI live.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$3,000</span>
+        <div class="ms-body">
+          <h4>Milestone 4 — Recording Studio & Teleprompter (Week 4–5)</h4>
+          <p>Browser-based recording UI with scrolling teleprompter, script speed control, filming tips, and raw video upload support.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$4,000</span>
+        <div class="ms-body">
+          <h4>Milestone 5 — AI Video Editing (Week 5–7)</h4>
+          <p>Auto-captions, basic cuts, hook animations, branding presets, platform resizing (9:16, 1:1, 16:9). Export-ready video output.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$3,500</span>
+        <div class="ms-body">
+          <h4>Milestone 6 — Multi-Platform Publishing (Week 7–9)</h4>
+          <p>One-click publishing to Instagram Reels, TikTok, Facebook, YouTube Shorts. Tracking link generation to measure impressions and bookings.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$2,500</span>
+        <div class="ms-body">
+          <h4>Milestone 7 — Launch & Handoff (Week 10–13)</h4>
+          <p>Analytics dashboard live, QA complete, production deployment, documentation, and 30-day post-launch support begins.</p>
         </div>
       </li>
     </ul>
