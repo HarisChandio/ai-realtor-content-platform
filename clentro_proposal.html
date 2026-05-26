@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal — AI Realtor Content Platform | Clentro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF5F00;
+    --orange-dim: rgba(255, 95, 0, 0.12);
+    --orange-mid: rgba(255, 95, 0, 0.35);
+    --black: #0A0A0A;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: rgba(255,255,255,0.07);
+    --text: #E8E8E8;
+    --muted: #888;
+    --white: #fff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Layout ─── */
+  .page { max-width: 780px; margin: 0 auto; padding: 60px 32px 100px; }
+
+  /* ─── Header ─── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--white);
+  }
+  .logo span { color: var(--orange); }
+  .meta { text-align: right; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .meta strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 2px; }
+
+  /* ─── Hero ─── */
+  .hero { margin-bottom: 72px; }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-dim);
+    border: 1px solid var(--orange-mid);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero p { color: var(--muted); font-size: 15px; max-width: 560px; line-height: 1.8; }
+
+  /* ─── Section ─── */
+  section { margin-bottom: 64px; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--orange);
+    opacity: 0.6;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .divider {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  p { margin-bottom: 14px; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ─── Stat Cards ─── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .stat-card .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-card .label { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── Highlight Box ─── */
+  .highlight {
+    background: var(--orange-dim);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .highlight strong { color: var(--orange); }
+
+  /* ─── Competitor Table ─── */
+  .comp-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+  .comp-table th {
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:hover td { background: var(--surface); }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .badge.yes { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+  .badge.no { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+  .badge.partial { background: rgba(250,204,21,0.1); color: #fbbf24; border: 1px solid rgba(250,204,21,0.2); }
+
+  /* ─── Gap Cards ─── */
+  .gap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+  .gap-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .gap-card .gap-icon { font-size: 20px; margin-bottom: 10px; }
+  .gap-card h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .gap-card p { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+  /* ─── MVP Timeline ─── */
+  .milestone-list { list-style: none; margin: 20px 0; }
+  .milestone-list li {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .milestone-list li:last-child { border-bottom: none; }
+  .ms-week {
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    background: var(--orange-dim);
+    border: 1px solid var(--orange-mid);
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+  }
+  .ms-body h4 { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .ms-body p { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+  /* ─── Pricing ─── */
+  .pricing-card {
+    background: var(--surface);
+    border: 1px solid var(--orange-mid);
+    border-radius: 14px;
+    padding: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+  .pricing-card .price-block .amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+  .pricing-card .price-block .currency { color: var(--orange); }
+  .pricing-card .price-block .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .pricing-card ul { list-style: none; }
+  .pricing-card ul li {
+    font-size: 13px;
+    color: var(--text);
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pricing-card ul li::before { content: '→'; color: var(--orange); font-size: 12px; }
+
+  /* ─── About ─── */
+  .about-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-top: 20px;
+  }
+  .about-block p { font-size: 14px; }
+
+  /* ─── Footer CTA ─── */
+  .footer-cta {
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .footer-cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .footer-cta p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  .cta-btn {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+  }
+  .links { margin-top: 16px; font-size: 12px; color: var(--muted); }
+  .links a { color: var(--orange); text-decoration: none; margin: 0 8px; }
+
+  @media (max-width: 600px) {
+    .header { flex-direction: column; gap: 16px; }
+    .meta { text-align: left; }
+    .gap-grid { grid-template-columns: 1fr; }
+    .pricing-card { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">Clentro<span>.</span></div>
+    <div class="meta">
+      <strong>Project Proposal</strong>
+      AI Realtor Content Platform<br>
+      Prepared: May 26, 2026<br>
+      Confidential
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="tag">Proposal</div>
+    <h1>The <em>AI-Native</em> Content<br>Platform for Real Estate</h1>
+    <p>A focused proposal covering the market opportunity, competitive landscape, product gap, and a lean MVP path to validate fast and build right.</p>
+  </div>
+
+  <!-- 01: Problem -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <h2 class="section-title">The Problem</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>Real estate agents are among the most brand-dependent professionals in any industry — their income is tied directly to how often people think of them. Yet the vast majority have no consistent, repeatable system for showing up online.</p>
+
+    <p>The problem isn't motivation. It's friction. Agents don't know what to post, feel uncomfortable on camera, spend hours editing, and still have no idea what's working. When they do generate a lead through social media, they have no system to capture, qualify, or convert it.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">~2M</div>
+        <div class="label">Licensed real estate agents in the US</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">106K+</div>
+        <div class="label">Active brokerages nationwide</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">96%</div>
+        <div class="label">Of buyers start their search online</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">451%</div>
+        <div class="label">More leads from marketing automation vs. manual</div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>The brutal truth:</strong> Most agents know they need to post consistently — they just can't. The tools available today don't remove enough friction to make it a habit. Video is the highest-converting format, and no tool built for realtors actually helps them make it.
+    </div>
+  </section>
+
+  <!-- 02: Market -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Market Opportunity</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>This isn't a niche problem. It's a large, underserved, and growing market with strong willingness to pay.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="num">$1.4B</div>
+        <div class="label">Real estate marketing software market (2025)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$3.4B</div>
+        <div class="label">Projected by 2032 at 13.8% CAGR</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$148M</div>
+        <div class="label">Monthly TAM at $99/mo × 1.5M agents (US only)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">$1.5M</div>
+        <div class="label">MRR from just 1% market penetration</div>
+      </div>
+    </div>
+
+    <p>The timing is right. Agents are increasingly comfortable spending on technology — over 50% of agents earning $100K+ annually spend more than $2,500/year on software tools. A $99/month flat subscription sits squarely in their comfort zone.</p>
+  </section>
+
+  <!-- 03: Competition -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Competitive Landscape</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>Several tools exist in this space. The most direct competitor is <strong>RealEstateContent.ai</strong> — a text and image content platform built specifically for agents. Others are general-purpose social schedulers applied to real estate.</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>Video Studio</th>
+          <th>Teleprompter</th>
+          <th>AI Editing</th>
+          <th>TikTok / Reels</th>
+          <th>Lead Capture</th>
+          <th>RE-Specific</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>RealEstateContent.ai</strong></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge yes">Yes</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hootsuite / Buffer</strong></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge partial">Partial</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">Generic</span></td>
+        </tr>
+        <tr>
+          <td><strong>Opus Clip / CapCut</strong></td>
+          <td><span class="badge partial">Partial</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge yes">Yes</span></td>
+          <td><span class="badge yes">Yes</span></td>
+          <td><span class="badge no">No</span></td>
+          <td><span class="badge no">Generic</span></td>
+        </tr>
+        <tr>
+          <td><strong>This Platform</strong></td>
+          <td><span class="badge yes">Yes</span></td>
+          <td><span class="badge yes">Yes</span></td>
+          <td><span class="badge yes">Yes</span></td>
+          <td><span class="badge yes">Yes</span></td>
+          <td><span class="badge yes">Yes</span></td>
+          <td><span class="badge yes">Yes</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <strong>Takeaway:</strong> No existing tool combines video creation, teleprompter scripting, AI editing, multi-platform publishing, and lead capture — all tailored specifically for real estate agents. This is the gap.
+    </div>
+  </section>
+
+  <!-- 04: Gap -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">04</span>
+      <h2 class="section-title">The Gap We're Building For</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>The competitors prove demand exists. But they stop at text. The category leader for video-native, AI-assisted real estate content doesn't exist yet.</p>
+
+    <div class="gap-grid">
+      <div class="gap-card">
+        <div class="gap-icon">📹</div>
+        <h4>No video-first tool for realtors</h4>
+        <p>Every realtor-specific platform is text/image only. Video is the highest-engagement format — and it's completely unserved.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon">🎬</div>
+        <h4>Agents are afraid of the camera</h4>
+        <p>The teleprompter + filming guidance layer removes the #1 blocker. No tool for agents does this today.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon">⚡</div>
+        <h4>Zero AI editing for agents</h4>
+        <p>Editing is where most agents quit. Auto-captions, cuts, hooks, and branding presets make shipping daily possible.</p>
+      </div>
+      <div class="gap-card">
+        <div class="gap-icon">📲</div>
+        <h4>TikTok & Reels ignored</h4>
+        <p>These are the highest-reach platforms for agent discovery right now. Existing realtor tools don't touch them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: MVP -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Why Start With an MVP</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>The full vision — AI strategy, video editing, DM monitoring, lead conversion, brokerage dashboards, CRM — is a 12+ month build comparable in scope to a professional social platform. Building it all upfront without user validation is the fastest way to waste a year and a large budget.</p>
+
+    <p>The smarter path is to ship the core loop first: <strong>idea → script → record → edit → publish → track</strong>. This is the part that changes agent behavior and creates daily habits. Everything else is a layer on top.</p>
+
+    <div class="highlight">
+      <strong>MVP goal:</strong> Get 20–50 real estate agents using it daily within the first 60 days. That data tells us exactly what to build next — with certainty, not guesswork.
+    </div>
+
+    <h3 style="font-family: 'Syne', sans-serif; font-size: 15px; color: var(--white); margin: 28px 0 16px; font-weight: 700;">MVP Milestones</h3>
+
+    <ul class="milestone-list">
+      <li>
+        <span class="ms-week">Week 1–2</span>
+        <div class="ms-body">
+          <h4>Discovery & Architecture</h4>
+          <p>Technical spec, user flows, DB schema, API design, social media OAuth setup (Instagram, TikTok, Facebook, YouTube).</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">Week 2–3</span>
+        <div class="ms-body">
+          <h4>AI Script + Content Engine</h4>
+          <p>AI-generated content ideas, hooks, and teleprompter scripts. Agent inputs their niche/city — AI generates daily ideas tailored to them.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">Week 3–4</span>
+        <div class="ms-body">
+          <h4>Recording Studio + Teleprompter</h4>
+          <p>Browser-based or mobile recording UI with scrolling teleprompter, script speed control, and basic filming guidance.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">Week 4–5</span>
+        <div class="ms-body">
+          <h4>AI Video Editing + Captions</h4>
+          <p>Auto-generated captions, hook cuts, basic branding presets, platform resizing (9:16, 1:1, 16:9). Export or direct publish.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">Week 5–6</span>
+        <div class="ms-body">
+          <h4>Multi-Platform Publishing + Tracking</h4>
+          <p>One-click post to TikTok, Instagram Reels, Facebook, YouTube Shorts. Tracking link layer to measure impressions, clicks, and calendar bookings.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">Week 6–10</span>
+        <div class="ms-body">
+          <h4>Beta Testing + Iteration</h4>
+          <p>Onboard 20–50 real estate agents. Collect feedback, identify friction points, measure retention. Finalize pricing and GTM strategy.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Total timeline:</strong> 10–13 weeks (6–7 build + 4–6 testing). Buffer accounts for social API review delays (TikTok, Meta) which are outside our control. <strong>Advanced features</strong> — AI DM monitoring, lead scoring, brokerage dashboard, CRM — enter roadmap in Phase 2 based on real user data.
+    </div>
+  </section>
+
+  <!-- 06: Clentro -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Why Clentro</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>Clentro is a high-velocity engineering studio that builds production-ready SaaS and AI products for startups — fast. We don't just write code; we scope, architect, and ship working products with a clear delivery rhythm.</p>
+
+    <div class="about-block">
+      <p>We've already built in real estate. <strong>CRE360 AI</strong> is an AI-assisted commercial real estate decision platform we shipped for a client — live, functional, and handling complex property analysis workflows. It's a direct proof point that we understand this domain.</p>
+      <p style="margin-top: 12px;">Our stack for this project: <strong>Next.js · React Native · Node.js · PostgreSQL · OpenAI API · FFmpeg · AWS S3 · Vercel</strong> — everything your product needs, already in our hands.</p>
+      <p style="margin-top: 12px;">We've delivered products that reached 100K users and $1M ARR. We use AI-assisted development to move significantly faster than a traditional agency — without cutting corners on architecture.</p>
+    </div>
+
+    <div class="stat-grid" style="margin-top: 20px;">
+      <div class="stat-card">
+        <div class="num">45D</div>
+        <div class="label">Average delivery time for MVPs</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">100%</div>
+        <div class="label">Client satisfaction on delivered projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">RE-Exp</div>
+        <div class="label">Prior real estate AI product shipped (CRE360)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section>
+    <div class="section-label">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Investment</h2>
+      <div class="divider"></div>
+    </div>
+
+    <p>MVP scope: AI script engine, teleprompter studio, AI video editing, multi-platform publishing, tracking dashboard. 10–13 week delivery with milestone-based payments.</p>
+
+    <div class="pricing-card">
+      <div class="price-block">
+        <div class="amount"><span class="currency">$</span>16,000</div>
+        <div class="note">Fixed price · USD · Milestone-based</div>
+      </div>
+      <ul>
+        <li>Full MVP as scoped above</li>
+        <li>Weekly demo deployments</li>
+        <li>Full source code ownership</li>
+        <li>30-day post-launch support</li>
+        <li>Phase 2 roadmap included</li>
+      </ul>
+    </div>
+
+    <h3 style="font-family: 'Syne', sans-serif; font-size: 15px; color: var(--white); margin: 28px 0 16px; font-weight: 700;">Payment Milestones</h3>
+    <ul class="milestone-list">
+      <li>
+        <span class="ms-week">$4,000</span>
+        <div class="ms-body">
+          <h4>Milestone 1 — Kickoff (25%)</h4>
+          <p>Paid upfront. Covers discovery sprint, architecture, DB schema, social API applications submitted.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$5,000</span>
+        <div class="ms-body">
+          <h4>Milestone 2 — Core Features Live (31%)</h4>
+          <p>AI script engine, teleprompter studio, and recording UI deployed to staging. Demo-ready.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$4,500</span>
+        <div class="ms-body">
+          <h4>Milestone 3 — Video + Publishing (28%)</h4>
+          <p>AI video editing, captions, branding presets, and multi-platform publishing live.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week">$2,500</span>
+        <div class="ms-body">
+          <h4>Milestone 4 — Launch (16%)</h4>
+          <p>Tracking dashboard, QA complete, production deployment, 30-day support begins.</p>
+        </div>
+      </li>
+    </ul>
+
+    <h3 style="font-family: 'Syne', sans-serif; font-size: 15px; color: #f87171; margin: 36px 0 16px; font-weight: 700;">&#9888;&#65039; Important Flags</h3>
+    <ul class="milestone-list">
+      <li>
+        <span class="ms-week" style="background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: #f87171;">TikTok API</span>
+        <div class="ms-body">
+          <h4>TikTok Business Review — 2–4 Week External Delay</h4>
+          <p>TikTok requires a formal app review before publishing access is granted. This is outside our control. If delayed or rejected, we ship without TikTok first and add it post-launch. All other platforms are unaffected.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week" style="background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: #f87171;">Meta API</span>
+        <div class="ms-body">
+          <h4>Instagram Reels Publishing Requires Meta Business Verification</h4>
+          <p>Must be initiated by you as the product owner. We handle the integration once access is approved — but the verification process sits on your side.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week" style="background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: #f87171;">Video AI</span>
+        <div class="ms-body">
+          <h4>AI Editing is Scoped to MVP Level</h4>
+          <p>MVP covers auto-captions, basic cuts, branding presets, and platform resizing. Deep editing — scene detection, hook animations, voiceover sync — is Phase 2 and not included in this price.</p>
+        </div>
+      </li>
+      <li>
+        <span class="ms-week" style="background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.3); color: #f87171;">Scope</span>
+        <div class="ms-body">
+          <h4>Out-of-Scope Changes Billed Separately</h4>
+          <p>Any features added mid-build outside the agreed MVP scope will be quoted before we act. No surprise invoices — ever.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Footer CTA -->
+  <div class="footer-cta">
+    <h2>Ready to start?</h2>
+    <p>Let's lock in the discovery sprint and get your product moving.</p>
+    <a href="https://clentro.io" class="cta-btn">Visit Clentro →</a>
+    <div class="links">
+      <a href="https://clentro.io">clentro.io</a>
+      <a href="https://cre-frontend-skpsm.ondigitalocean.app/">CRE360 Demo</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
